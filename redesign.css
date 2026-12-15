@@ -100,9 +100,10 @@ body.rd .rd-btn-outline { display: inline-flex; align-items: center; text-decora
   padding: 14px 24px; border: 1.5px solid var(--rd-ink); color: var(--rd-ink); background: var(--rd-white); border-radius: 12px; }
 .rd-hero-visual { flex: 1 1 460px; min-width: 0; position: relative; }
 .rd-blob { position: absolute; inset: 8% 6% 4% 6%; border-radius: 46% 54% 52% 48% / 55% 45% 55% 45%; background: var(--rd-sky-deep); }
-.rd-hero-visual img { position: relative; width: 100%; height: auto; display: block; }
+.rd-hero-visual picture { position: relative; display: block; }
+.rd-hero-visual img { position: relative; width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 30px rgba(24, 59, 70, .12)); }
 .rd-sticker { position: absolute; color: var(--rd-ink); font-weight: 700; font-size: 1rem; padding: 8px 14px; border-radius: 999px; }
-.rd-sticker--a { top: 6%; right: 2%; background: var(--rd-white); transform: rotate(6deg); }
+.rd-sticker--a { top: -2%; right: -2%; background: var(--rd-white); transform: rotate(6deg); }
 .rd-sticker--b { bottom: 12%; left: 0; background: var(--rd-butter-light); transform: rotate(-7deg); }
 .rd-sticker--c { bottom: 2%; right: 14%; background: #DCE5C4; transform: rotate(4deg); }
 
