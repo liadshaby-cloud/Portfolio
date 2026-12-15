@@ -173,6 +173,10 @@ body.rd .rd-btn-olive { display: inline-flex; align-items: center; gap: 10px; te
 /* ---------- Toolbox ---------- */
 .rd-tools { background: var(--rd-sage-light); padding: 96px 0; }
 .rd-tools .rd-h2, .rd-exp .rd-h2 { margin-bottom: 32px; }
+.rd-heading { margin-bottom: 36px; }
+.rd-heading .rd-h2 { margin-bottom: 0; }
+.rd-subtitle { margin: 14px 0 0; max-width: 640px; font-size: 1.1875rem; line-height: 1.6; color: var(--rd-ink-soft); }
+@media (max-width: 640px) { .rd-heading { margin-bottom: 28px; } .rd-subtitle { font-size: 1.0625rem; } }
 .rd-tool-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
 .rd-tool { background: var(--rd-white); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 20px; }
 .rd-tool-icon { width: 84px; height: 84px; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: var(--rd-sky-mid); }
