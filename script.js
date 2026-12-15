@@ -43,7 +43,8 @@ document.addEventListener('DOMContentLoaded', () => {
     flight: projectScreenshotSlides('first-flight', 7, 'הטיסה הראשונה שלי'),
     learningGame: projectScreenshotSlides('learning-game', 4, 'למידה זה שם המשחק'),
     copyclick: projectScreenshotSlides('copyclick', 6, 'מיקרו-קופי'),
-    mitchabrim: projectScreenshotSlides('mitchabrim', 7, 'מתחברים', [1, 7, 2, 3, 4, 5, 6])
+    mitchabrim: projectScreenshotSlides('mitchabrim', 7, 'מתחברים', [1, 7, 2, 3, 4, 5, 6]),
+    monopoly: projectScreenshotSlides('monopoly', 6, 'קובייה - אקדמיית המוכרים')
   };
 
   document.querySelectorAll('[data-gallery]').forEach((dialog) => {
