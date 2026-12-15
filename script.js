@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
     learningGame: projectScreenshotSlides('learning-game', 4, 'למידה זה שם המשחק'),
     copyclick: projectScreenshotSlides('copyclick', 6, 'מיקרו-קופי'),
     mitchabrim: projectScreenshotSlides('mitchabrim', 7, 'מתחברים', [1, 7, 2, 3, 4, 5, 6]),
-    monopoly: projectScreenshotSlides('monopoly', 6, 'קובייה - אקדמיית המוכרים')
+    monopoly: projectScreenshotSlides('monopoly', 6, 'קובייה')
   };
 
   document.querySelectorAll('[data-gallery]').forEach((dialog) => {
