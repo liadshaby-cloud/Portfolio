@@ -215,3 +215,176 @@ body.rd .rd-email { display: inline-flex; align-items: center; gap: 14px; text-d
   .rd-nav-links { gap: 12px; font-size: .95rem; }
   .rd-nav .rd-brand { font-size: 1rem; }
 }
+
+/* ---------- Focus ---------- */
+body.rd :is(a, button):focus-visible { outline: 3px solid var(--rd-ink); outline-offset: 3px; border-radius: 6px; }
+body.rd .rd-featured-media:focus-visible, body.rd .rd-card-media:focus-visible { outline-offset: -3px; }
+
+/* ---------- Motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .rd-track { animation: none; }
+  .rd-card, .rd-frame img, .rd-featured-media, .rd-arrow, .rd-btn-primary, .rd-btn-olive, .rd-btn-play { transition: none; }
+}
+body.a11y-stop-animations .rd-track { animation: none !important; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  :is(#about-section, #projects-section, #toolbox-section, #experience-section, #footer-contact, #main-content) { scroll-margin-top: 76px; }
+  .rd-hero { padding-top: 24px; padding-bottom: 72px; }
+  .rd-hero-sub { font-size: 1.125rem; }
+  .rd-section, .rd-exp { padding: 72px 0; }
+  .rd-tools { padding: 72px 0; }
+  .rd-featured { padding: 22px; border-radius: 20px; }
+  .rd-card-media { padding: 16px; }
+  .rd-count { top: 24px; left: 24px; }
+  .rd-card-body { padding: 20px; }
+  .rd-card h3 { font-size: 1.5rem; }
+  .rd-exp-card { padding: 22px; flex-direction: column; }
+  .rd-track p { font-size: 1.25rem; }
+  .rd-footer-inner { padding-top: 72px; padding-bottom: 72px; }
+  .rd-sticker { font-size: .875rem; padding: 6px 11px; }
+}
+
+/* ---------- Accessibility menu: high contrast ---------- */
+body.a11y-high-contrast.rd, body.a11y-high-contrast .rd-header, body.a11y-high-contrast .rd-top, body.a11y-high-contrast .rd-strip,
+body.a11y-high-contrast .rd-tools, body.a11y-high-contrast .rd-footer, body.a11y-high-contrast .rd-featured,
+body.a11y-high-contrast .rd-card, body.a11y-high-contrast .rd-card-media, body.a11y-high-contrast .rd-tool,
+body.a11y-high-contrast .rd-exp-card, body.a11y-high-contrast .rd-tool-icon, body.a11y-high-contrast .rd-exp-icon {
+  background: #000 !important; color: #FFFF00 !important; box-shadow: none !important; }
+body.a11y-high-contrast .rd-card, body.a11y-high-contrast .rd-tool, body.a11y-high-contrast .rd-exp-card,
+body.a11y-high-contrast .rd-featured { border: 2px solid #FFFF00; }
+body.a11y-high-contrast.rd :is(h1, h2, h3, p, li, span, a, button),
+body.a11y-high-contrast .rd-accent { color: #FFFF00 !important; }
+body.a11y-high-contrast.rd :is(.rd-btn-primary, .rd-btn-outline, .rd-btn-olive, .rd-btn-play, .rd-email, .rd-nav-cta,
+  .rd-chip, .rd-flag, .rd-pills li, .rd-sticker, .rd-count, .rd-chev, .rd-btn-link) {
+  background: #000 !important; color: #FFFF00 !important; border: 1.5px solid #FFFF00 !important; }
+body.a11y-high-contrast.rd :is(.rd-dots, .rd-blob, .rd-brand-mark) { display: none; }
+body.a11y-high-contrast.rd svg { stroke: #FFFF00; }
+body.a11y-high-contrast.rd .rd-underline path { stroke: #FFFF00; }
+body.a11y-high-contrast.rd :is(a, button):focus-visible { outline-color: #FFFF00; }
+
+/* Keep skip links fully hidden until focused (their shadow peeked at the top edge) */
+.skip-link:not(:focus) { top: -200px; box-shadow: none; }
+
+/* ==========================================================
+   Pop-ups (gallery + gameplay video) — redesign
+   The close button sits on the right, as expected in RTL.
+   ========================================================== */
+body.rd .media-dialog {
+  width: min(1040px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 20px 22px 22px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--rd-linen);
+  color: var(--rd-ink);
+  box-shadow: 0 30px 80px rgba(12, 32, 40, .35);
+  overflow-y: auto;
+}
+body.rd .media-dialog::backdrop {
+  background: rgba(24, 59, 70, .62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+body.rd .media-dialog[open] { animation: rd-pop .28s var(--rd-ease); }
+body.rd .media-dialog[open]::backdrop { animation: rd-fade .28s ease; }
+@keyframes rd-pop { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes rd-fade { from { opacity: 0; } to { opacity: 1; } }
+
+body.rd .media-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  margin: 0 0 16px;
+}
+body.rd .media-dialog-header .media-close { order: -1; }
+body.rd .media-dialog-header h2 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+  line-height: 1.3;
+  color: var(--rd-ink);
+}
+
+body.rd .media-close,
+body.rd .media-icon-button {
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid rgba(24, 59, 70, .18);
+  border-radius: 50%;
+  background: var(--rd-white);
+  color: var(--rd-ink);
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+}
+body.rd .media-close:hover,
+body.rd .media-icon-button:hover {
+  background: var(--rd-ink);
+  border-color: var(--rd-ink);
+  color: var(--rd-white);
+}
+body.rd .media-icon-button:active { transform: scale(.94); }
+body.rd .media-close:focus-visible,
+body.rd .media-icon-button:focus-visible { outline: 3px solid var(--rd-olive); outline-offset: 2px; border-radius: 50%; }
+
+body.rd .media-dialog iframe,
+body.rd .media-gallery {
+  border-radius: 14px;
+}
+body.rd .media-gallery {
+  background: var(--rd-white);
+  box-shadow: inset 0 0 0 1px rgba(24, 59, 70, .08);
+}
+body.rd .media-dialog iframe { background: var(--rd-ink); }
+
+body.rd .gallery-navigation {
+  gap: 14px;
+  margin-top: 16px;
+}
+body.rd .gallery-navigation [data-gallery-status] {
+  min-width: 128px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--rd-sage-light);
+  font-size: .9375rem;
+  font-weight: 600;
+  text-align: center;
+}
+body.rd .media-footer { margin-top: 16px; }
+body.rd .media-footer a {
+  padding: 10px 18px;
+  border: 1.5px solid var(--rd-ink);
+  border-radius: 10px;
+  background: var(--rd-white);
+  color: var(--rd-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+body.rd .media-footer a:hover { background: var(--rd-ink); color: var(--rd-white); }
+
+@media (max-width: 640px) {
+  body.rd .media-dialog { width: calc(100% - 20px); padding: 14px 14px 16px; border-radius: 18px; }
+  body.rd .media-dialog-header { margin-bottom: 12px; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.rd .media-dialog[open], body.rd .media-dialog[open]::backdrop { animation: none; }
+}
+body.a11y-stop-animations .media-dialog[open],
+body.a11y-stop-animations .media-dialog[open]::backdrop { animation: none !important; }
+
+/* High contrast */
+body.a11y-high-contrast.rd .media-dialog { background: #000; color: #FFFF00; border: 2px solid #FFFF00; }
+body.a11y-high-contrast.rd .media-dialog-header h2,
+body.a11y-high-contrast.rd [data-gallery-status] { color: #FFFF00; background: #000; }
+body.a11y-high-contrast.rd :is(.media-close, .media-icon-button, .media-footer a) { background: #000; color: #FFFF00; border-color: #FFFF00; }
+body.a11y-high-contrast.rd .media-gallery { background: #000; box-shadow: inset 0 0 0 2px #FFFF00; }
+
+/* Gallery crossfade (used by script.js: the previous image fades out over the new one) */
+body.rd .media-gallery { position: relative; }
+body.rd .media-gallery .gallery-previous-frame {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  pointer-events: none; animation: rd-gallery-fade .35s ease forwards;
+}
+@keyframes rd-gallery-fade { from { opacity: 1; } to { opacity: 0; } }
