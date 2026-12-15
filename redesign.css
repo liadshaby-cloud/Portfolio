@@ -156,6 +156,10 @@ body.rd .rd-btn-outline { display: inline-flex; align-items: center; text-decora
 .rd-frame img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: var(--pos, center); display: block;
   transform: scale(var(--s, 1)); transition: transform .6s var(--rd-ease); }
 .rd-card:hover .rd-frame img { transform: scale(calc(var(--s, 1) * 1.05)); }
+.rd-gallery-icon { position: absolute; top: 34px; left: 34px; width: 40px; height: 40px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; background: var(--rd-ink); color: var(--rd-white);
+  box-shadow: 0 4px 12px rgba(24, 59, 70, .25); transition: transform .25s var(--rd-ease); }
+.rd-card:hover .rd-gallery-icon { transform: scale(1.08); }
 .rd-count { position: absolute; top: 34px; left: 34px; display: inline-flex; align-items: center; gap: 6px;
   background: var(--rd-ink); color: var(--rd-white); font-size: .875rem; font-weight: 600; padding: 6px 10px; border-radius: 8px; }
 .rd-card-body { padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
@@ -240,7 +244,7 @@ body.a11y-stop-animations .rd-track { animation: none !important; }
   .rd-tools { padding: 72px 0; }
   .rd-featured { padding: 22px; border-radius: 20px; }
   .rd-card-media { padding: 16px; }
-  .rd-count { top: 24px; left: 24px; }
+  .rd-count, .rd-gallery-icon { top: 24px; left: 24px; }
   .rd-card-body { padding: 20px; }
   .rd-card h3 { font-size: 1.5rem; }
   .rd-exp-card { padding: 22px; flex-direction: column; }
@@ -260,7 +264,7 @@ body.a11y-high-contrast .rd-featured { border: 2px solid #FFFF00; }
 body.a11y-high-contrast.rd :is(h1, h2, h3, p, li, span, a, button),
 body.a11y-high-contrast .rd-accent { color: #FFFF00 !important; }
 body.a11y-high-contrast.rd :is(.rd-btn-primary, .rd-btn-outline, .rd-btn-olive, .rd-btn-play, .rd-email, .rd-nav-cta,
-  .rd-chip, .rd-flag, .rd-pills li, .rd-sticker, .rd-count, .rd-chev, .rd-btn-link) {
+  .rd-chip, .rd-flag, .rd-pills li, .rd-sticker, .rd-count, .rd-gallery-icon, .rd-chev, .rd-btn-link) {
   background: #000 !important; color: #FFFF00 !important; border: 1.5px solid #FFFF00 !important; }
 body.a11y-high-contrast.rd :is(.rd-dots, .rd-blob, .rd-brand-mark) { display: none; }
 body.a11y-high-contrast.rd svg { stroke: #FFFF00; }
