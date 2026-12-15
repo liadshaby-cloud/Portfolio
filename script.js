@@ -1,208 +1,22 @@
 document.addEventListener('DOMContentLoaded', () => {
-  /* ==========================================
-     1. CAROUSEL ACCESSIBILITY & INTERACTION
-     ========================================== */
-  const cards = Array.from(document.querySelectorAll('.project-card'));
-  const dots = Array.from(document.querySelectorAll('.dot'));
-  const prevBtn = document.getElementById('prevBtn');
-  const nextBtn = document.getElementById('nextBtn');
-  const carouselStatus = document.getElementById('carouselStatus');
-
-  const projectNames = [
-    'פרויקט 1 מתוך 5: הטיסה הראשונה שלי (Storyline)',
-    'פרויקט 2 מתוך 5: יום בשוק – מחולל משחקים',
-    'פרויקט 3 מתוך 5: למידה זה שם המשחק (Genially)',
-    'פרויקט 4 מתוך 5: CopyClick (Figma)',
-    'פרויקט 5 מתוך 5: מתחברים (Figma)'
-  ];
-
-  // Default active project is index 1 (center card: "יום בשוק")
-  let currentIndex = 1;
-  let carouselMoving = false;
-  let settleTimer;
-  const previewUpdates = [];
-
-  function updateCarousel(index, announce = true) {
-    const total = cards.length;
-    const nextIndex = (index + total) % total;
-    if (nextIndex !== currentIndex) {
-      carouselMoving = true;
-      previewUpdates.forEach(update => update());
-      clearTimeout(settleTimer);
-      // Wait for the card movement to finish, including after rapid navigation.
-      settleTimer = setTimeout(() => {
-        carouselMoving = false;
-        previewUpdates.forEach(update => update());
-      }, 600);
-    }
-    currentIndex = nextIndex;
-    const rightIndex = (currentIndex - 1 + total) % total;
-    const leftIndex = (currentIndex + 1) % total;
-
-    cards.forEach((card, i) => {
-      const inner = card.querySelector('.card-inner');
-      card.classList.remove(
-        'active',
-        'center-card',
-        'side-card',
-        'right-fade-card',
-        'left-fade-card',
-        'is-hidden',
-        'is-highlighted',
-        'pos-right',
-        'pos-center',
-        'pos-left',
-        'pos-far-right',
-        'pos-far-left'
-      );
-      if (inner) {
-        inner.classList.remove('right-aligned', 'center-aligned', 'left-aligned');
-      }
-
-      if (i === currentIndex) {
-        card.classList.add('center-card', 'active', 'pos-center');
-        card.setAttribute('aria-pressed', 'true');
-        card.setAttribute('tabindex', '0');
-        card.removeAttribute('aria-hidden');
-        if (inner) inner.classList.add('center-aligned');
-      } else if (i === rightIndex) {
-        card.classList.add('side-card', 'right-fade-card', 'pos-right');
-        card.setAttribute('aria-pressed', 'false');
-        card.setAttribute('tabindex', '0');
-        card.removeAttribute('aria-hidden');
-        if (inner) inner.classList.add('right-aligned');
-      } else if (i === leftIndex) {
-        card.classList.add('side-card', 'left-fade-card', 'pos-left');
-        card.setAttribute('aria-pressed', 'false');
-        card.setAttribute('tabindex', '0');
-        card.removeAttribute('aria-hidden');
-        if (inner) inner.classList.add('left-aligned');
-      } else {
-        // Compute circular distance so offscreen cards rest on the side they exited/enter from
-        const diff = (i - currentIndex + total) % total;
-        const farClass = diff <= Math.floor(total / 2) ? 'pos-far-left' : 'pos-far-right';
-        card.classList.add('is-hidden', farClass);
-        card.setAttribute('aria-pressed', 'false');
-        card.setAttribute('tabindex', '-1');
-        card.setAttribute('aria-hidden', 'true');
-        if (inner) inner.classList.add('center-aligned');
-      }
-    });
-
-    dots.forEach((dot, i) => {
-      const isSelected = i === currentIndex;
-      dot.classList.toggle('active', isSelected);
-      dot.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-    });
-
-    if (announce && carouselStatus) {
-      carouselStatus.textContent = `נבחר ${projectNames[currentIndex]}`;
-    }
-  }
-
-  // Initialize layout positions
-  updateCarousel(1, false);
-
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      updateCarousel(currentIndex - 1);
-    });
-  }
-
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      updateCarousel(currentIndex + 1);
-    });
-  }
-
-  cards.forEach((card, index) => {
-    card.addEventListener('click', (e) => {
-      // Allow native <a> links (card overlay link on center card or action buttons) to open naturally
-      if (e.target.closest('a, button')) return;
-      updateCarousel(index);
-    });
-
-    // Keyboard activation (Enter / Space) per WCAG 2.1.1
-    card.addEventListener('keydown', (e) => {
-      if (e.target.closest('a, button')) return;
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        if (index === currentIndex) {
-          const cardLink = card.querySelector('.project-card-link');
-          if (cardLink) cardLink.click();
-        } else {
-          updateCarousel(index);
-        }
-      }
-    });
-
-    // Hover video preview
-    const previewVideo = card.querySelector('.banner-preview-video');
-    if (previewVideo) {
-      previewVideo.muted = true;
-
-      const maxTime = parseFloat(previewVideo.dataset.maxTime);
-      if (maxTime) {
-        previewVideo.addEventListener('timeupdate', () => {
-          if (previewVideo.currentTime >= maxTime) {
-            previewVideo.currentTime = 0;
-            previewVideo.play().catch(() => {});
-          }
-        });
-      }
-
-      let pointerInside = false;
-      let focusInside = false;
-
-      const updatePreview = () => {
-        const shouldPlay = !carouselMoving && !card.classList.contains('is-hidden') &&
-          (pointerInside || focusInside) &&
-          !document.body.classList.contains('a11y-stop-animations');
-        if (shouldPlay) {
-          previewVideo.play().then(() => {
-            if (!previewVideo.paused) card.classList.add('is-playing-video');
-          }).catch(() => {});
-        } else {
-          card.classList.remove('is-playing-video');
-          previewVideo.pause();
-        }
-      };
-
-      previewUpdates.push(updatePreview);
-      card.addEventListener('mouseenter', () => {
-        pointerInside = true;
-        updatePreview();
-      });
-      card.addEventListener('mouseleave', () => {
-        pointerInside = false;
-        updatePreview();
-      });
-      card.addEventListener('focusin', () => {
-        focusInside = true;
-        updatePreview();
-      });
-      card.addEventListener('focusout', (e) => {
-        if (!card.contains(e.relatedTarget)) {
-          focusInside = false;
-          updatePreview();
-        }
-      });
-    }
-  });
-
-  dots.forEach((dot, index) => {
-    dot.addEventListener('click', () => {
-      updateCarousel(index);
-    });
+  // Remove the obsolete specification-document action from the Day at the Market card.
+  const marketCard = document.querySelector('.project-card.project-featured');
+  marketCard?.querySelectorAll('a, button').forEach((action) => {
+    if (action.textContent.trim() === 'מסמך אפיון') action.remove();
   });
 
   // Native dialogs provide focus trapping, Escape dismissal and an inert background.
   const mediaDialogs = document.querySelectorAll('.media-dialog');
+  const gameplayVideo = document.getElementById('gameplayVideo');
+  const gameplayDialog = document.getElementById('gameplayDialog');
+  gameplayDialog.addEventListener('close', () => gameplayVideo.removeAttribute('src'));
   let mediaOpener = null;
   document.querySelectorAll('[data-media-dialog]').forEach((button) => {
     button.addEventListener('click', () => {
       mediaOpener = button;
-      document.getElementById(button.dataset.mediaDialog).showModal();
+      const dialog = document.getElementById(button.dataset.mediaDialog);
+      dialog.showModal();
+      if (dialog === gameplayDialog) gameplayVideo.src = gameplayVideo.dataset.src;
       document.body.classList.add('media-dialog-open');
     });
   });
@@ -214,28 +28,94 @@ document.addEventListener('DOMContentLoaded', () => {
           event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
     });
     dialog.addEventListener('close', () => {
-      const video = dialog.querySelector('video');
-      if (video) video.pause();
       document.body.classList.remove('media-dialog-open');
       if (mediaOpener) mediaOpener.focus();
     });
   });
-  let galleryIndex = 0;
-  function moveGallery(step) {
-    galleryIndex = (galleryIndex + step + 8) % 8;
-    const image = document.getElementById('galleryImage');
-    image.src = `assets/yom-bashuk/screenshot-${String(galleryIndex + 1).padStart(2, '0')}.jpg?v=20261116-1`;
-    image.classList.toggle('gallery-image-cropped', galleryIndex < 4);
-    image.alt = `צילום מסך ${galleryIndex + 1} מתוך 8 של המשחק יום בשוק`;
-    document.getElementById('galleryStatus').textContent = `תמונה ${galleryIndex + 1} מתוך 8`;
-  }
-  document.getElementById('galleryPrevious').addEventListener('click', () => moveGallery(-1));
-  document.getElementById('galleryNext').addEventListener('click', () => moveGallery(1));
-  document.getElementById('galleryDialog').addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      moveGallery(event.key === 'ArrowLeft' ? 1 : -1);
+  const projectScreenshotSlides = (folder, count, projectName, order = null) =>
+    (order || Array.from({ length: count }, (_, index) => index + 1)).map((imageNumber, index) => ({
+      src: `assets/project-galleries/${folder}/${String(imageNumber).padStart(2, '0')}.png`,
+      alt: `${projectName} - צילום מסך ${index + 1} מתוך ${count}`
+    }));
+
+  const gallerySlides = {
+    market: projectScreenshotSlides('market', 6, 'יום בשוק'),
+    flight: projectScreenshotSlides('first-flight', 7, 'הטיסה הראשונה שלי'),
+    learningGame: projectScreenshotSlides('learning-game', 4, 'למידה זה שם המשחק'),
+    copyclick: projectScreenshotSlides('copyclick', 6, 'מיקרו-קופי'),
+    mitchabrim: projectScreenshotSlides('mitchabrim', 7, 'מתחברים', [1, 7, 2, 3, 4, 5, 6])
+  };
+
+  document.querySelectorAll('[data-gallery]').forEach((dialog) => {
+    const slides = gallerySlides[dialog.dataset.gallery];
+    const image = dialog.querySelector('.media-gallery img');
+    const status = dialog.querySelector('[data-gallery-status]');
+    let index = 0;
+
+    function renderGallerySlide() {
+      const slide = slides[index];
+      image.src = slide.src;
+      image.alt = slide.alt;
+      image.classList.toggle('gallery-image-cropped', Boolean(slide.cropped));
+      image.classList.remove('gallery-sprite');
+      image.style.width = '';
+      image.style.transform = '';
+      status.textContent = `תמונה ${index + 1} מתוך ${slides.length}`;
     }
+
+    let requestId = 0;
+    let displayed = 0;
+    let overlay;
+    function clearOverlay() {
+      overlay?.remove();
+      overlay = null;
+    }
+
+    async function moveGallery(step) {
+      const id = ++requestId;
+      index = (index + step + slides.length) % slides.length;
+      if (index === displayed) return;
+      const next = new Image();
+      next.src = slides[index].src;
+      try {
+        await next.decode();
+      } catch {
+        if (id === requestId) index = displayed;
+        return;
+      }
+      if (id !== requestId || !dialog.open) return;
+
+      clearOverlay();
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+          !document.body.classList.contains('a11y-stop-animations')) {
+        const previous = image.cloneNode(false);
+        previous.alt = '';
+        previous.setAttribute('aria-hidden', 'true');
+        previous.classList.add('gallery-previous-frame');
+        image.after(previous);
+        overlay = previous;
+        previous.addEventListener('animationend', () => previous.remove(), { once: true });
+      }
+      displayed = index;
+      renderGallerySlide();
+    }
+
+    dialog.addEventListener('close', () => {
+      requestId++;
+      index = displayed;
+      clearOverlay();
+    });
+
+    renderGallerySlide();
+
+    dialog.querySelector('[data-gallery-previous]').addEventListener('click', () => moveGallery(-1));
+    dialog.querySelector('[data-gallery-next]').addEventListener('click', () => moveGallery(1));
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        moveGallery(event.key === 'ArrowLeft' ? 1 : -1);
+      }
+    });
   });
 
   /* ==========================================
@@ -440,37 +320,27 @@ document.addEventListener('DOMContentLoaded', () => {
     revealTargets.forEach((el) => el.classList.add('is-revealed'));
   }
 
-  // Subtle Apple-style scroll parallax on the Hero content
-  const heroContent = document.querySelector('.hero-content');
-  if (heroContent) {
-    heroContent.classList.add('hero-parallax-layer');
-    let ticking = false;
 
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (!ticking) {
-          window.requestAnimationFrame(() => {
-            const prefersReducedMotion =
-              window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-              document.body.classList.contains('a11y-stop-animations');
-
-            const scrollY = window.scrollY;
-            if (!prefersReducedMotion && scrollY < 450) {
-              const translateY = scrollY * 0.18;
-              const opacity = Math.max(0.15, 1 - scrollY / 380);
-              heroContent.style.transform = `translate3d(0, ${translateY}px, 0)`;
-              heroContent.style.opacity = `${opacity}`;
-            } else {
-              heroContent.style.transform = '';
-              heroContent.style.opacity = '';
-            }
-            ticking = false;
-          });
-          ticking = true;
-        }
-      },
-      { passive: true }
-    );
+  const navLinks = [...document.querySelectorAll('#rdNavLinks a')];
+  const sections = navLinks.map(link => document.querySelector(link.hash));
+  const header = document.querySelector('.rd-header');
+  function updateLocation() {
+    const line = Math.max(header.offsetHeight + 12, innerHeight * .32);
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    let current = -1;
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= line) current = i;
+    });
+    if (atEnd) current = sections.length - 1;
+    navLinks.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
   }
+  window.addEventListener('scroll', updateLocation, { passive: true });
+  window.addEventListener('resize', updateLocation);
+  window.addEventListener('pageshow', updateLocation);
+  updateLocation();
+
+
 });

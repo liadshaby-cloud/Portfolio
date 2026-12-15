@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0A1045">
+  <meta name="theme-color" content="#F5F2EA">
   <title>ליעד שאבי | מעצב ממשקים. מפתח למידה.</title>
+  <meta name="description" content="ליעד שאבי - מעצב ומפתח חוויות למידה דיגיטליות: לומדות, משחקי למידה וממשקים.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261116-10">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261215-40">
+  <link rel="stylesheet" href="redesign.css?v=20261215-13">
 </head>
-<body>
+<body class="rd">
 
   <!-- קישורי דילוג לנגישות (תקן ישראלי ת"י 5568) -->
   <nav class="skip-links" aria-label="קישורי דילוג">
@@ -19,295 +21,233 @@
     <a href="#footer-contact" class="skip-link">דלג ליצירת קשר</a>
   </nav>
 
-  <!-- Hero Section -->
-  <header class="hero" role="banner">
-    <div class="container hero-content">
-      <p class="hero-name">ליעד שאבי</p>
-      <h1 class="hero-title">
-        מעצב <span class="highlight-purple">ממשקים</span>.<br>
-        מפתח למידה.
-      </h1>
-      <p class="hero-subtitle">
-        סטודנט בשנה ג׳ לתואר ראשון ובשנה א׳ לתואר שני בטכנולוגיות למידה.<br>
-        מחבר בין עיצוב, טכנולוגיה ולמידה.
-      </p>
-      <a href="#projects-section" class="hero-cta-btn">
-        <span>לצפייה בפרויקטים</span>
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <polyline points="5 8 10 13 15 8"></polyline>
-        </svg>
-      </a>
+  <!-- Sticky nav -->
+  <div class="rd-header">
+    <nav class="rd-wrap rd-nav" aria-label="ניווט ראשי">
+      <a class="rd-brand" href="#about-section">ליעד שאבי - פורטפוליו</a>
+      <button type="button" class="rd-menu-btn" id="rdMenuBtn" aria-expanded="false" aria-controls="rdNavLinks" aria-label="פתיחת תפריט">
+        <span class="rd-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <div class="rd-nav-links" id="rdNavLinks">
+        <a href="#projects-section">עבודות</a>
+        <a href="#toolbox-section">ארגז הכלים</a>
+        <a href="#experience-section">ניסיון תעסוקתי</a>
+        <a href="#footer-contact" class="rd-nav-cta">יצירת קשר</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Hero -->
+  <div class="rd-top">
+    <div class="rd-dots" aria-hidden="true"></div>
+
+
+    <header id="about-section" class="rd-wrap rd-hero">
+      <div class="rd-hero-copy">
+        <h1 class="rd-hero-title">
+          מעצב <span class="rd-accent">ממשקים</span>.<br>מפתח <span class="rd-underline">למידה<svg aria-hidden="true" focusable="false" viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 14 C50 4, 120 4, 197 10" fill="none" stroke="#F2C96A" stroke-width="7" stroke-linecap="round"></path></svg></span>.
+        </h1>
+        <p class="rd-hero-sub">אני מאפיין, מעצב ומפתח לומדות, משחקי למידה וממשקים. לומד לתואר ראשון ולתואר שני בטכנולוגיות למידה ב-HIT, המכון הטכנולוגי חולון.</p>
+        <div class="rd-actions">
+          <a href="#projects-section" class="rd-btn-primary">
+            גלו את הפרויקטים שלי
+            <span class="rd-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><polyline points="5 8 10 13 15 8"></polyline></svg></span>
+          </a>
+          <a href="assets/liad-shaby-cv.pdf" class="rd-btn-outline" download="Liad-Shaby-CV.pdf" aria-label="הורדת קורות חיים של ליעד שאבי, PDF">הורדת קורות חיים</a>
+        </div>
+      </div>
+      <div class="rd-hero-visual">
+        <div class="rd-blob" aria-hidden="true"></div>
+        <img src="assets/hero-portfolio.png" alt="תיק עבודות לבן ובו תצוגות של פרויקטים בעיצוב ולמידה" width="1456" height="1088" fetchpriority="high" decoding="async">
+        <span class="rd-sticker rd-sticker--a" dir="ltr" aria-hidden="true">Figma</span>
+        <span class="rd-sticker rd-sticker--b" dir="ltr" aria-hidden="true">Storyline</span>
+        <span class="rd-sticker rd-sticker--c" dir="ltr" aria-hidden="true">Genially</span>
+      </div>
+    </header>
+  </div>
+
+  <!-- Marquee strip (decorative) -->
+  <div class="rd-strip" aria-hidden="true">
+    <div class="rd-track">
+      <p>אפיון <span class="rd-sep">•</span> עיצוב ממשקים <span class="rd-sep">•</span> <span dir="ltr">UX</span> <span class="rd-sep">•</span> פיתוח למידה <span class="rd-sep">•</span> <span dir="ltr">GenAI</span> <span class="rd-sep">•</span> עריכת וידאו וסושיאל <span class="rd-sep">•</span> אפיון <span class="rd-sep">•</span> עיצוב ממשקים <span class="rd-sep">•</span> פיתוח למידה <span class="rd-sep">•</span></p>
+      <p>אפיון <span class="rd-sep">•</span> עיצוב ממשקים <span class="rd-sep">•</span> <span dir="ltr">UX</span> <span class="rd-sep">•</span> פיתוח למידה <span class="rd-sep">•</span> <span dir="ltr">GenAI</span> <span class="rd-sep">•</span> עריכת וידאו וסושיאל <span class="rd-sep">•</span> אפיון <span class="rd-sep">•</span> עיצוב ממשקים <span class="rd-sep">•</span> פיתוח למידה <span class="rd-sep">•</span></p>
     </div>
-    <svg class="hero-curve" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path class="hero-curve-path" d="M0,15 Q780,105 1440,58 L1440,90 L0,90 Z" fill="#FAFAFE"></path>
-    </svg>
-  </header>
+  </div>
 
-  <main id="main-content" class="main-content" tabindex="-1">
-    <div class="container">
+  <main id="main-content" tabindex="-1">
 
-      <!-- Toolbox Section -->
-      <section class="section toolbox-section" aria-labelledby="toolbox-heading">
-        <h2 id="toolbox-heading" class="section-title">ארגז הכלים שלי</h2>
-        <ul class="toolbox-grid" role="list">
+    <!-- Projects -->
+    <section id="projects-section" class="rd-section" aria-labelledby="projects-heading">
+      <div class="rd-wrap">
+        <div class="rd-section-head">
+          <h2 id="projects-heading" class="rd-h2">פרויקטים נבחרים</h2>
+        </div>
 
-          <!-- Item 1 (Rightmost in RTL): אפיון ועיצוב -->
-          <li class="tool-card">
-            <div class="tool-icon" aria-hidden="true">
-              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                <line x1="12" y1="12" x2="52" y2="12" />
-                <circle class="svg-fill-bg" cx="12" cy="12" r="3.5" fill="#FAFAFE" />
-                <circle class="svg-fill-bg" cx="52" cy="12" r="3.5" fill="#FAFAFE" />
-                <rect class="svg-fill-bg" x="28.5" y="8.5" width="7" height="7" rx="1" fill="#FAFAFE" />
-                <path d="M14 28 C14 17, 50 17, 50 28" />
-                <circle class="svg-fill-bg" cx="14" cy="30" r="3.5" fill="#FAFAFE" />
-                <circle class="svg-fill-bg" cx="50" cy="30" r="3.5" fill="#FAFAFE" />
-                <path d="M32 23 L22 41 L26 49 L38 49 L42 41 Z" />
-                <line x1="32" y1="23" x2="32" y2="36" />
-                <circle class="svg-fill-bg" cx="32" cy="38.5" r="2.2" fill="#FAFAFE" />
-                <path d="M24 49 L40 49 L42 55 L22 55 Z" />
-              </svg>
+        <article class="rd-featured" aria-labelledby="market-title">
+          <div class="rd-featured-copy">
+            <p class="rd-flag">פרויקט דגל</p>
+            <h3 id="market-title">יום בשוק</h3>
+            <p class="rd-desc">בפרויקט ״יום בשוק״ פיתחתי מחולל משחקים שמאפשר למורים להפוך חומר לימוד למשחק. המורים מזינים את התוכן בממשק העריכה, והתלמידים מצטרפים לשחק באמצעות קוד משחק.</p>
+            <ul class="rd-pills rd-pills--solid" aria-label="התפקיד שלי ומרכיבי הפרויקט">
+              <li>אפיון ועיצוב</li>
+              <li>פיתוח</li>
+              <li>ממשק יצירת תוכן</li>
+              <li>משחק אינטראקטיבי</li>
+            </ul>
+            <div class="rd-featured-actions">
+              <button type="button" class="rd-btn-play" data-media-dialog="gameplayDialog" aria-haspopup="dialog">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><polygon points="13 2 13 14 3 8"></polygon></svg>סרטון מהלך משחק
+              </button>
+              <button type="button" class="rd-btn-link" data-media-dialog="galleryDialog" aria-haspopup="dialog">גלריית תמונות (6)</button>
             </div>
-            <h3 class="tool-title">אפיון ועיצוב</h3>
-            <p class="tool-sub" lang="en" dir="ltr">UI/UX · Figma</p>
-          </li>
+          </div>
+          <button type="button" class="rd-featured-media" data-media-dialog="galleryDialog" aria-haspopup="dialog" aria-label="פתיחת גלריית התמונות של יום בשוק">
+            <img src="assets/yom-bashuk-screen.png" alt="" loading="lazy" decoding="async">
+          </button>
+        </article>
 
-          <!-- Item 2: פיתוח למידה -->
-          <li class="tool-card">
-            <div class="tool-icon" aria-hidden="true">
-              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                <polygon points="32 14 8 26 32 38 56 26 32 14" />
-                <path d="M17 31 V44 C17 48.5 24 52 32 52 C40 52 47 48.5 47 44 V31" />
-                <path d="M52 28 V44" />
-                <path d="M52 44 C50 46 50 50 52 51 C54 50 54 46 52 44 Z" />
-              </svg>
+        <div class="rd-grid">
+          <article class="rd-card">
+            <button type="button" class="rd-card-media" style="--tint: #D3EEF5" data-media-dialog="flightGalleryDialog" aria-haspopup="dialog" aria-label="פתיחת גלריית התמונות של הטיסה הראשונה שלי (7 תמונות)">
+              <span class="rd-frame"><img src="assets/first-flight-screen.png" alt="" style="--s: 1; --pos: center" loading="lazy" decoding="async"></span>
+              <span class="rd-count" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><polyline points="21 16 15 11 6 19"></polyline></svg>לגלריה (7 תמונות)</span>
+            </button>
+            <div class="rd-card-body">
+              <div class="rd-card-head">
+                <h3>הטיסה הראשונה שלי</h3>
+                <span class="rd-chip" style="--chip: #D3EEF5" lang="en" dir="ltr">Storyline</span>
+              </div>
+              <p>מה קורה בשדה התעופה ואיך עולים למטוס? בלומדה שעיצבתי, ילדים בוחרים דמות ומלווים אותה עד הנחיתה.</p>
+              <ul class="rd-pills rd-pills--outline" aria-label="התפקיד שלי בפרויקט"><li>עיצוב</li><li>אפיון</li></ul>
+              <div class="rd-card-foot">
+                <a href="https://360.articulate.com/review/content/718f3872-4d9f-47a2-988c-d3a18cc1d208/review" target="_blank" rel="noopener noreferrer" class="rd-btn-olive" aria-label="צפייה בפרויקט הטיסה הראשונה שלי (נפתח בחלון חדש)">לצפייה בפרויקט</a>
+              </div>
             </div>
-            <h3 class="tool-title">פיתוח למידה</h3>
-            <p class="tool-sub" lang="en" dir="ltr">Storyline · Genially</p>
-          </li>
-
-          <!-- Item 3: בינה מלאכותית -->
-          <li class="tool-card">
-            <div class="tool-icon" aria-hidden="true">
-              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                <rect x="16" y="16" width="32" height="32" rx="5" />
-                <line x1="24" y1="9" x2="24" y2="16" />
-                <line x1="32" y1="9" x2="32" y2="16" />
-                <line x1="40" y1="9" x2="40" y2="16" />
-                <line x1="24" y1="48" x2="24" y2="55" />
-                <line x1="32" y1="48" x2="32" y2="55" />
-                <line x1="40" y1="48" x2="40" y2="55" />
-                <line x1="9" y1="24" x2="16" y2="24" />
-                <line x1="9" y1="32" x2="16" y2="32" />
-                <line x1="9" y1="40" x2="16" y2="40" />
-                <line x1="48" y1="24" x2="55" y2="24" />
-                <line x1="48" y1="32" x2="55" y2="32" />
-                <line x1="48" y1="40" x2="55" y2="40" />
-                <path d="M33 22 C33 28.5 35.5 31 42 31 C35.5 31 33 33.5 33 40 C33 33.5 30.5 31 24 31 C30.5 31 33 28.5 33 22 Z" />
-                <circle cx="25" cy="39" r="0.8" fill="currentColor" />
-                <circle cx="28" cy="41" r="0.8" fill="currentColor" />
-              </svg>
+          </article>
+          <article class="rd-card">
+            <button type="button" class="rd-card-media" style="--tint: #FBEBC2" data-media-dialog="learningGameGalleryDialog" aria-haspopup="dialog" aria-label="פתיחת גלריית התמונות של למידה זה שם המשחק (4 תמונות)">
+              <span class="rd-frame"><img src="assets/project-genially.png" alt="" style="--s: 1.06; --pos: center" loading="lazy" decoding="async"></span>
+              <span class="rd-count" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><polyline points="21 16 15 11 6 19"></polyline></svg>לגלריה (4 תמונות)</span>
+            </button>
+            <div class="rd-card-body">
+              <div class="rd-card-head">
+                <h3>למידה זה שם המשחק</h3>
+                <span class="rd-chip" style="--chip: #FBEBC2" lang="en" dir="ltr">Genially</span>
+              </div>
+              <p>עיצבתי מסלול שבו לומדים על שילוב משחקים בהוראה תוך כדי התקדמות על לוח משחק.</p>
+              <ul class="rd-pills rd-pills--outline" aria-label="התפקיד שלי בפרויקט"><li>עיצוב</li></ul>
+              <div class="rd-card-foot">
+                <a href="https://view.genially.com/69f49f9d8a191b94110ef8bf" target="_blank" rel="noopener noreferrer" class="rd-btn-olive" aria-label="צפייה בפרויקט למידה זה שם המשחק (נפתח בחלון חדש)">לצפייה בפרויקט</a>
+              </div>
             </div>
-            <h3 class="tool-title">בינה מלאכותית</h3>
-            <p class="tool-sub" lang="en" dir="ltr">GenAI</p>
-          </li>
-
-          <!-- Item 4 (Leftmost in RTL): וידאו ודיגיטל -->
-          <li class="tool-card">
-            <div class="tool-icon" aria-hidden="true">
-              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                <rect x="8" y="13" width="48" height="38" rx="5" />
-                <line x1="8" y1="22" x2="56" y2="22" />
-                <circle cx="14" cy="17.5" r="1" fill="currentColor" />
-                <circle cx="18.5" cy="17.5" r="1" fill="currentColor" />
-                <circle cx="23" cy="17.5" r="1" fill="currentColor" />
-                <polygon points="27 29 27 43 39 36" />
-              </svg>
+          </article>
+          <article class="rd-card">
+            <button type="button" class="rd-card-media" style="--tint: #E3E9D0" data-media-dialog="copyclickGalleryDialog" aria-haspopup="dialog" aria-label="פתיחת גלריית התמונות של CopyClick (6 תמונות)">
+              <span class="rd-frame"><img src="assets/copyclick-screen.png" alt="" style="--s: 1.08; --pos: top" loading="lazy" decoding="async"></span>
+              <span class="rd-count" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><polyline points="21 16 15 11 6 19"></polyline></svg>לגלריה (6 תמונות)</span>
+            </button>
+            <div class="rd-card-body">
+              <div class="rd-card-head">
+                <h3 lang="en" dir="ltr">CopyClick</h3>
+                <span class="rd-chip" style="--chip: #E3E9D0" lang="en" dir="ltr">Figma</span>
+              </div>
+              <p>אפיינתי ועיצבתי אתר שמדגים איך מיקרו-קופי מדויק משדרג את חוויית השימוש באתר ועוזר למשתמשים להבין מה הצעד הבא.</p>
+              <ul class="rd-pills rd-pills--outline" aria-label="התפקיד שלי בפרויקט"><li>אפיון</li><li>עיצוב</li></ul>
+              <div class="rd-card-foot">
+                <a href="https://www.figma.com/proto/z8AJugEPy6FzD2UMXb1seu/%D7%90%D7%AA%D7%A8-%D7%A7%D7%95%D7%A4%D7%99-%D7%A7%D7%9C%D7%99%D7%A7---%D7%A9%D7%99%D7%A8%D7%94-%D7%96%D7%A7%D7%94%D7%99%D7%99%D7%9D-%D7%91%D7%99%D7%95%D7%A8%D7%A7%D7%95%D7%91--%D7%91%D7%A8-%D7%9B%D7%94%D7%9F-%D7%95%D7%9C%D7%99%D7%A2%D7%93-%D7%A9%D7%90%D7%91%D7%99?node-id=1217-2465&amp;starting-point-node-id=1217%3A2465&amp;t=mtmF3NvAncsgPq4k-1" target="_blank" rel="noopener noreferrer" class="rd-btn-olive" aria-label="צפייה בפרויקט CopyClick (נפתח בחלון חדש)">לצפייה בפרויקט</a>
+              </div>
             </div>
-            <h3 class="tool-title">וידאו ודיגיטל</h3>
-            <p class="tool-sub">עריכה ויצירה</p>
-          </li>
+          </article>
+          <article class="rd-card">
+            <button type="button" class="rd-card-media" style="--tint: #D6E2E4" data-media-dialog="mitchabrimGalleryDialog" aria-haspopup="dialog" aria-label="פתיחת גלריית התמונות של מתחברים (7 תמונות)">
+              <span class="rd-frame"><img src="assets/project-mitchabrim.png" alt="" style="--s: 1.1; --pos: center" loading="lazy" decoding="async"></span>
+              <span class="rd-count" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><polyline points="21 16 15 11 6 19"></polyline></svg>לגלריה (7 תמונות)</span>
+            </button>
+            <div class="rd-card-body">
+              <div class="rd-card-head">
+                <h3>מתחברים</h3>
+                <span class="rd-chip" style="--chip: #D6E2E4" lang="en" dir="ltr">Figma</span>
+              </div>
+              <p>אפיינתי ועיצבתי אבטיפוס לתהליך ההצטרפות לאפליקציית היכרויות, מההרשמה ועד להגדרת ההעדפות האישיות.</p>
+              <ul class="rd-pills rd-pills--outline" aria-label="התפקיד שלי בפרויקט"><li>אפיון</li><li>עיצוב</li></ul>
+              <div class="rd-card-foot">
+                <a href="https://www.figma.com/proto/uub0LCagXPtCU7RZuBYQiJ/onboarding?node-id=770-5658&amp;starting-point-node-id=770%3A5624&amp;t=wa0NONko9mRB6pWZ-1" target="_blank" rel="noopener noreferrer" class="rd-btn-olive" aria-label="צפייה בפרויקט מתחברים (נפתח בחלון חדש)">לצפייה בפרויקט</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
+    <!-- Toolbox -->
+    <section id="toolbox-section" class="rd-tools" aria-labelledby="toolbox-heading">
+      <div class="rd-wrap">
+        <h2 id="toolbox-heading" class="rd-h2">ארגז הכלים שלי</h2>
+        <ul class="rd-tool-list">
+          <li class="rd-tool">
+            <span class="rd-tool-icon rd-tilt-1" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#183B46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><line x1="12" y1="12" x2="52" y2="12"></line><circle cx="12" cy="12" r="3.5" fill="#CDEAF2"></circle><circle cx="52" cy="12" r="3.5" fill="#CDEAF2"></circle><path d="M14 28 C14 17, 50 17, 50 28"></path><path d="M32 23 L22 41 L26 49 L38 49 L42 41 Z"></path><line x1="32" y1="23" x2="32" y2="36"></line><path d="M24 49 L40 49 L42 55 L22 55 Z"></path></svg></span>
+            <div><h3>אפיון ועיצוב</h3><p lang="en" dir="ltr" style="text-align: right">Figma · Miro · Illustrator</p></div>
+          </li>
+          <li class="rd-tool">
+            <span class="rd-tool-icon rd-tool-icon--sage rd-tilt-2" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#183B46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><polygon points="32 14 8 26 32 38 56 26 32 14"></polygon><path d="M17 31 V44 C17 48.5 24 52 32 52 C40 52 47 48.5 47 44 V31"></path><path d="M52 28 V44"></path></svg></span>
+            <div><h3>פיתוח למידה</h3><p lang="en" dir="ltr" style="text-align: right">Storyline · Genially · Unity</p></div>
+          </li>
+          <li class="rd-tool">
+            <span class="rd-tool-icon rd-tilt-3" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#183B46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="16" y="16" width="32" height="32" rx="5"></rect><line x1="24" y1="9" x2="24" y2="16"></line><line x1="40" y1="9" x2="40" y2="16"></line><line x1="24" y1="48" x2="24" y2="55"></line><line x1="40" y1="48" x2="40" y2="55"></line><line x1="9" y1="24" x2="16" y2="24"></line><line x1="9" y1="40" x2="16" y2="40"></line><line x1="48" y1="24" x2="55" y2="24"></line><line x1="48" y1="40" x2="55" y2="40"></line><path d="M33 22 C33 28.5 35.5 31 42 31 C35.5 31 33 33.5 33 40 C33 33.5 30.5 31 24 31 C30.5 31 33 28.5 33 22 Z"></path></svg></span>
+            <div><h3>בינה מלאכותית</h3><p lang="en" dir="ltr" style="text-align: right">GenAI · Codex</p></div>
+          </li>
+          <li class="rd-tool">
+            <span class="rd-tool-icon rd-tool-icon--sage rd-tilt-4" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#183B46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="8" y="13" width="48" height="38" rx="5"></rect><line x1="8" y1="22" x2="56" y2="22"></line><polygon points="27 29 27 43 39 36"></polygon></svg></span>
+            <div><h3>וידאו ודיגיטל</h3><p lang="en" dir="ltr" style="text-align: right">Premiere Pro · Photoshop</p></div>
+          </li>
+          <li class="rd-tool">
+            <span class="rd-tool-icon rd-tilt-1" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="#183B46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 19 6 32l13 13M45 19l13 13-13 13M38 10 26 54"/>
+              </svg>
+            </span>
+            <div><h3>פיתוח וטכנולוגיות</h3><p lang="en" dir="ltr" style="text-align: right">HTML · CSS · JavaScript<br>C# · SQL</p></div>
+          </li>
         </ul>
-      </section>
+      </div>
+    </section>
 
-      <!-- Experience Section -->
-      <section class="section experience-section" aria-labelledby="experience-heading">
-        <h2 id="experience-heading" class="section-title">נסיון תעסוקתי</h2>
-        <div class="experience-row" role="list">
-
-          <!-- Right Card: מט"ח · פרויקט 720 -->
-          <div class="exp-item exp-card" role="listitem">
-            <div class="exp-card-header">
-              <div class="exp-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 64 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                  <path d="M8 14 V42 C8 44.2 9.8 46 12 46 H48 C50.2 46 52 44.2 52 42 V18 C52 15.8 50.2 14 48 14 H28 L23 8 H12 C9.8 8 8 9.8 8 12 Z" />
-                  <path class="svg-fill-bg" d="M8 43 L14 23 H56 L50 43 C49.5 44.8 48 46 46 46 H12" fill="#EBF8F6" />
-                </svg>
-              </div>
-              <div class="exp-text">
-                <h3 class="exp-title">מט״ח · פרויקט 720</h3>
-                <p class="exp-sub">עבודה פרויקטלית</p>
-              </div>
-            </div>
-            <p class="exp-desc">
-              עיצוב ופיתוח תוצרים דיגיטליים בהתאם לצורכי הפרויקט ולמטרותיו.
-            </p>
-          </div>
-
-          <!-- Left Card: עריכת וידאו -->
-          <div class="exp-item exp-card" role="listitem">
-            <div class="exp-card-header">
-              <div class="exp-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 68 54" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                  <rect x="6" y="6" width="52" height="40" rx="5" />
-                  <line x1="6" y1="15" x2="58" y2="15" />
-                  <circle cx="12" cy="10.5" r="1" fill="currentColor" />
-                  <circle cx="16.5" cy="10.5" r="1" fill="currentColor" />
-                  <circle cx="21" cy="10.5" r="1" fill="currentColor" />
-                  <polygon points="27 21 27 33 38 27" />
-                  <line x1="11" y1="40" x2="53" y2="40" />
-                  <circle class="svg-fill-bg" cx="20" cy="40" r="2.6" fill="#EBF8F6" />
-                </svg>
-              </div>
-              <div class="exp-text">
-                <h3 class="exp-title">עריכת וידאו</h3>
-                <p class="exp-sub">עבודה עצמאית</p>
-              </div>
-            </div>
-            <p class="exp-desc">
-              עריכת סרטונים בהתאמה לצורכי הלקוח, תוך הקפדה על קצב, רצף וסגנון חזותי.
-            </p>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- Selected Projects Section -->
-      <section id="projects-section" class="section projects-section" aria-labelledby="projects-heading" aria-roledescription="קרוסלה">
-        <h2 id="projects-heading" class="section-title projects-section-title">פרויקטים נבחרים</h2>
-        <p class="section-subtitle">עברו עם הסמן מעל הפרויקטים לתצוגה מקדימה.</p>
-
-        <!-- הודעה חיה לקורא מסך בעת החלפת פרויקט -->
-        <div id="carouselStatus" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-
-        <div class="carousel-wrapper">
-          <!-- Right Arrow (in RTL, positioned on the right edge) -->
-          <button type="button" class="carousel-arrow arrow-right" id="prevBtn" aria-label="לפרויקט הקודם" aria-controls="projectsTrack">
-            <svg viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <polyline points="5 6 19 20 5 34"></polyline>
-            </svg>
-          </button>
-
-          <div class="carousel-viewport">
-            <div class="projects-track" id="projectsTrack" role="group" aria-label="רשימת פרויקטים נבחרים">
-
-              <!-- Project 1 (Right Side): הטיסה הראשונה שלי -->
-              <article class="project-card side-card right-fade-card pos-right" data-index="0" tabindex="0" role="button" aria-pressed="false" aria-label="פרויקט 1 מתוך 5: הטיסה הראשונה שלי, פותח ב-Storyline">
-                <a href="https://360.articulate.com/review/content/718f3872-4d9f-47a2-988c-d3a18cc1d208/review" target="_blank" rel="noopener noreferrer" class="project-card-link" aria-label="פתיחת הלומדה הטיסה הראשונה שלי בחלון חדש"></a>
-                <div class="project-banner has-image has-video-preview">
-                  <img src="assets/first-flight-banner.png" alt="מתוך הלומדה הטיסה הראשונה שלי – דיילת ודייל מאוירים בטרמינל שדה התעופה ומאחוריהם מטוס">
-                  <video class="banner-preview-video crop-preview-edge" src="assets/storyline_elal.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-                </div>
-                <div class="card-inner right-aligned">
-                  <h3 class="project-title">הטיסה הראשונה שלי</h3>
-                  <p class="project-tool" lang="en" dir="ltr">Storyline</p>
-                </div>
-              </article>
-
-              <!-- Project 2 (Center Featured Default): יום בשוק -->
-              <article class="project-card center-card active pos-center" data-index="1" tabindex="0" role="button" aria-pressed="true" aria-label="פרויקט 2 מתוך 5 (נבחר): יום בשוק, מחולל משחקים">
-                <div class="project-banner has-image has-video-preview">
-                  <img src="assets/yom-bashuk-banner.png" alt="מתוך המשחק יום בשוק – דוכנים בשוק עם דמויות מאוירות">
-                  <video class="banner-preview-video" src="assets/game_yombashuk.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-                </div>
-                <div class="card-inner center-aligned">
-                  <h3 class="project-title">יום בשוק</h3>
-                  <p class="project-desc">מחולל משחקים</p>
-                  <div class="project-actions">
-                    <button type="button" class="project-btn btn-primary gameplay-action" data-media-dialog="gameplayDialog" aria-haspopup="dialog">סרטון מהלך משחק</button>
-                    <button type="button" class="project-btn btn-secondary" data-media-dialog="galleryDialog" aria-haspopup="dialog">גלריית תמונות</button>
-                    <a href="assets/אפיון סופי - יום בשוק.pdf" target="_blank" rel="noopener noreferrer" class="project-btn btn-secondary" aria-label="פתיחת מסמך האפיון של יום בשוק כקובץ PDF (נפתח בחלון חדש)">מסמך אפיון</a>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Project 3 (Left Side): למידה זה שם המשחק -->
-              <article class="project-card side-card left-fade-card pos-left" data-index="2" tabindex="0" role="button" aria-pressed="false" aria-label="פרויקט 3 מתוך 5: למידה זה שם המשחק, למידה מבוססת משחק, פותח ב-Genially">
-                <a href="https://view.genially.com/69f49f9d8a191b94110ef8bf" target="_blank" rel="noopener noreferrer" class="project-card-link" aria-label="פתיחת הפרויקט למידה זה שם המשחק בחלון חדש"></a>
-                <div class="project-banner has-image banner-genially has-video-preview">
-                  <img src="assets/project-genially.png" alt="מתוך הפרויקט למידה זה שם המשחק – מסלול למידה מבוססת משחק ב-Genially">
-                  <video class="banner-preview-video crop-preview-edge" src="assets/genially_learning.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-                </div>
-                <div class="card-inner left-aligned">
-                  <h3 class="project-title">למידה זה שם המשחק</h3>
-                  <p class="project-desc">למידה מבוססת משחק</p>
-                  <p class="project-tool" lang="en" dir="ltr">Genially</p>
-                </div>
-              </article>
-
-              <!-- Project 4 (Rotated in via Carousel): CopyClick -->
-              <article class="project-card is-hidden" data-index="3" tabindex="0" role="button" aria-pressed="false" aria-label="פרויקט 4 מתוך 5: CopyClick, עוצב ב-Figma">
-                <a href="https://www.figma.com/proto/z8AJugEPy6FzD2UMXb1seu/%D7%90%D7%AA%D7%A8-%D7%A7%D7%95%D7%A4%D7%99-%D7%A7%D7%9C%D7%99%D7%A7---%D7%A9%D7%99%D7%A8%D7%94-%D7%96%D7%A7%D7%94%D7%99%D7%99%D7%9D-%D7%91%D7%99%D7%95%D7%A8%D7%A7%D7%95%D7%91--%D7%91%D7%A8-%D7%9B%D7%94%D7%9F-%D7%95%D7%9C%D7%99%D7%A2%D7%93-%D7%A9%D7%90%D7%91%D7%99?node-id=1217-2465&starting-point-node-id=1217%3A2465&t=mtmF3NvAncsgPq4k-1" target="_blank" rel="noopener noreferrer" class="project-card-link" aria-label="פתיחת הפרויקט CopyClick ב-Figma בחלון חדש"></a>
-                <div class="project-banner has-image has-video-preview">
-                  <img src="assets/project-figma.png" alt="CopyClick – עיצוב אתר מיקרו-קופי ב-Figma">
-                  <video class="banner-preview-video crop-preview-edge" src="assets/copy_click.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-                </div>
-                <div class="card-inner left-aligned">
-                  <h3 class="project-title" lang="en" dir="ltr">CopyClick</h3>
-                  <p class="project-tool" lang="en" dir="ltr">Figma</p>
-                </div>
-              </article>
-
-              <!-- Project 5 (Rotated in via Carousel): מתחברים -->
-              <article class="project-card is-hidden" data-index="4" tabindex="0" role="button" aria-pressed="false" aria-label="פרויקט 5 מתוך 5: מתחברים, פרוטוטייפ של אפליקציה, עוצב ב-Figma">
-                <a href="https://www.figma.com/proto/uub0LCagXPtCU7RZuBYQiJ/onboarding?node-id=770-5658&starting-point-node-id=770%3A5624&t=wa0NONko9mRB6pWZ-1" target="_blank" rel="noopener noreferrer" class="project-card-link" aria-label="פתיחת הפרויקט מתחברים ב-Figma בחלון חדש"></a>
-                <div class="project-banner has-image banner-mitchabrim">
-                  <img src="assets/project-mitchabrim.png" alt="מתחברים – פרוטוטייפ של אפליקציה להיכרויות ב-Figma">
-                </div>
-                <div class="card-inner center-aligned">
-                  <h3 class="project-title">מתחברים</h3>
-                  <p class="project-desc">פרוטוטייפ של אפליקצייה</p>
-                  <p class="project-tool" lang="en" dir="ltr">Figma</p>
-                </div>
-              </article>
-
+    <!-- Experience -->
+    <section id="experience-section" class="rd-exp" aria-labelledby="experience-heading">
+      <div class="rd-wrap">
+        <h2 id="experience-heading" class="rd-h2">ניסיון תעסוקתי</h2>
+        <div class="rd-exp-grid" role="list">
+          <div class="rd-exp-card" role="listitem">
+            <span class="rd-exp-icon" style="background: #CDEAF2" aria-hidden="true"><svg width="36" height="30" viewBox="0 0 64 52" fill="none" stroke="#183B46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 14 V42 C8 44.2 9.8 46 12 46 H48 C50.2 46 52 44.2 52 42 V18 C52 15.8 50.2 14 48 14 H28 L23 8 H12 C9.8 8 8 9.8 8 12 Z"></path></svg></span>
+            <div class="rd-exp-body">
+              <h3>מט״ח · פרויקט 720 הארצי</h3>
+              <p class="rd-chip" style="--chip: #D3EEF5">עבודה פרויקטלית</p>
+              <p class="rd-desc">פיתחתי יחידות לימוד דיגיטליות במתמטיקה לתלמידי חטיבות הביניים. התאמתי את התוכן למטרות הלמידה ולצורכי התלמידים.</p>
             </div>
           </div>
-
-          <!-- Left Arrow (in RTL, positioned on the left edge) -->
-          <button type="button" class="carousel-arrow arrow-left" id="nextBtn" aria-label="לפרויקט הבא" aria-controls="projectsTrack">
-            <svg viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <polyline points="19 6 5 20 19 34"></polyline>
-            </svg>
-          </button>
+          <div class="rd-exp-card" role="listitem">
+            <span class="rd-exp-icon" style="background: #FBE7B0" aria-hidden="true"><svg width="36" height="30" viewBox="0 0 68 54" fill="none" stroke="#183B46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="6" y="6" width="52" height="40" rx="5"></rect><polygon points="27 18 27 34 40 26"></polygon></svg></span>
+            <div class="rd-exp-body">
+              <h3>עריכת וידאו וסושיאל</h3>
+              <p class="rd-chip" style="--chip: #E3E9D0">עבודה עצמאית</p>
+              <p class="rd-desc">ערכתי סרטונים ועיצבתי תכנים לרשתות החברתיות בהתאמה לשפה החזותית של המותג.</p>
+            </div>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Carousel Dots -->
-        <div class="carousel-dots" role="tablist" aria-label="בחירת פרויקט להצגה">
-          <button type="button" class="dot" role="tab" aria-selected="false" data-slide="0" aria-label="פרויקט 1: הטיסה הראשונה שלי"></button>
-          <button type="button" class="dot active" role="tab" aria-selected="true" data-slide="1" aria-label="פרויקט 2: יום בשוק"></button>
-          <button type="button" class="dot" role="tab" aria-selected="false" data-slide="2" aria-label="פרויקט 3: למידה זה שם המשחק"></button>
-          <button type="button" class="dot" role="tab" aria-selected="false" data-slide="3" aria-label="פרויקט 4: CopyClick"></button>
-          <button type="button" class="dot" role="tab" aria-selected="false" data-slide="4" aria-label="פרויקט 5: מתחברים"></button>
-        </div>
-      </section>
-
-    </div>
   </main>
 
-  <!-- Footer Section -->
-  <footer id="footer-contact" class="footer" role="contentinfo">
-    <div class="container footer-content">
-      <h2 class="footer-title">בואו ניצור משהו מעניין</h2>
-      <a href="mailto:liadshaby@gmail.com" class="footer-email" aria-label="שליחת אימייל אל liadshaby@gmail.com">
-        <span class="email-text" lang="en" dir="ltr">liadshaby@gmail.com</span>
-        <span class="email-icon" aria-hidden="true">
-          <svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-            <rect x="2" y="2" width="28" height="20" rx="3" />
-            <polyline points="2,3 16,14 30,3" />
-          </svg>
-        </span>
+  <!-- Footer -->
+  <footer id="footer-contact" class="rd-footer" aria-labelledby="contact-heading">
+    <div class="rd-dots" aria-hidden="true"></div>
+    <div class="rd-wrap rd-footer-inner">
+      <h2 id="contact-heading">יצירת קשר</h2>
+      <p>פתוח לפרויקטים, שיתופי פעולה והזדמנויות בעיצוב ובפיתוח למידה.</p>
+      <a href="mailto:liadshaby@gmail.com" class="rd-email" aria-label="שליחת אימייל אל liadshaby@gmail.com">
+        <svg width="30" height="22" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="2" width="28" height="20" rx="3"></rect><polyline points="2,3 16,14 30,3"></polyline></svg>
+        <span lang="en" dir="ltr">liadshaby@gmail.com</span>
       </a>
     </div>
   </footer>
@@ -392,31 +332,89 @@
 
   <dialog class="media-dialog" id="gameplayDialog" aria-labelledby="gameplayTitle">
     <div class="media-dialog-header">
-      <h2 id="gameplayTitle">יום בשוק — מהלך משחק</h2>
+      <h2 id="gameplayTitle">יום בשוק - מהלך משחק</h2>
       <button type="button" class="media-close" data-close-dialog aria-label="סגירת הסרטון" autofocus>×</button>
     </div>
-    <video id="gameplayVideo" controls playsinline preload="none" poster="assets/yom-bashuk/screenshot-01.jpg?v=20261116-2">
-      <source src="assets/yom-bashuk/gameplay.mp4?v=20261116-2" type="video/mp4">
-      הדפדפן אינו תומך בניגון הסרטון.
-    </video>
-    <p class="media-footer"><a href="https://drive.google.com/file/d/1c3exHyrk0iMXV3CSalhpFfV8zOO4U7Lj/view?usp=sharing" target="_blank" rel="noopener">צפייה באיכות מקורית ב־Google Drive</a></p>
+    <iframe id="gameplayVideo" data-src="https://drive.google.com/file/d/1I2KaAdaKEy0TdSFnzEmrDOgk1ibSRCV9/preview" title="סרטון מהלך המשחק יום בשוק" allowfullscreen></iframe>
+    <p class="media-footer"><a href="https://drive.google.com/file/d/1I2KaAdaKEy0TdSFnzEmrDOgk1ibSRCV9/view?usp=sharing" target="_blank" rel="noopener">פתיחת הסרטון ישירות</a></p>
   </dialog>
 
-  <dialog class="media-dialog" id="galleryDialog" aria-labelledby="galleryTitle">
+  <dialog class="media-dialog" id="galleryDialog" aria-labelledby="galleryTitle" data-gallery="market">
     <div class="media-dialog-header">
-      <h2 id="galleryTitle">יום בשוק — גלריית תמונות</h2>
+      <h2 id="galleryTitle">יום בשוק - גלריית תמונות</h2>
       <button type="button" class="media-close" data-close-dialog aria-label="סגירת הגלריה" autofocus>×</button>
     </div>
-    <div class="game-gallery">
-      <img id="galleryImage" class="gallery-image-cropped" src="assets/yom-bashuk/screenshot-01.jpg?v=20261116-2" alt="צילום מסך 1 מתוך 8 של המשחק יום בשוק">
+    <div class="media-gallery">
+      <img src="assets/project-galleries/market/01.png" alt="יום בשוק - צילום מסך 1 מתוך 6" loading="lazy">
     </div>
     <div class="gallery-navigation">
-      <button type="button" class="media-icon-button" id="galleryPrevious" dir="ltr" aria-label="התמונה הקודמת">›</button>
-      <span id="galleryStatus" aria-live="polite">תמונה 1 מתוך 8</span>
-      <button type="button" class="media-icon-button" id="galleryNext" dir="ltr" aria-label="התמונה הבאה">‹</button>
+      <button type="button" class="media-icon-button" data-gallery-previous dir="ltr" aria-label="התמונה הקודמת">›</button>
+      <span data-gallery-status aria-live="polite">תמונה 1 מתוך 6</span>
+      <button type="button" class="media-icon-button" data-gallery-next dir="ltr" aria-label="התמונה הבאה">‹</button>
     </div>
   </dialog>
 
-  <script src="script.js?v=20261116-10"></script>
+  <dialog class="media-dialog" id="flightGalleryDialog" aria-labelledby="flightGalleryTitle" data-gallery="flight">
+    <div class="media-dialog-header">
+      <h2 id="flightGalleryTitle">הטיסה הראשונה שלי - גלריית תמונות</h2>
+      <button type="button" class="media-close" data-close-dialog aria-label="סגירת הגלריה" autofocus>×</button>
+    </div>
+    <div class="media-gallery">
+      <img src="assets/project-galleries/first-flight/01.png" alt="הטיסה הראשונה שלי - צילום מסך 1 מתוך 7" loading="lazy">
+    </div>
+    <div class="gallery-navigation">
+      <button type="button" class="media-icon-button" data-gallery-previous dir="ltr" aria-label="התמונה הקודמת">›</button>
+      <span data-gallery-status aria-live="polite">תמונה 1 מתוך 7</span>
+      <button type="button" class="media-icon-button" data-gallery-next dir="ltr" aria-label="התמונה הבאה">‹</button>
+    </div>
+  </dialog>
+
+  <dialog class="media-dialog" id="copyclickGalleryDialog" aria-labelledby="copyclickGalleryTitle" data-gallery="copyclick">
+    <div class="media-dialog-header">
+      <h2 id="copyclickGalleryTitle">CopyClick - גלריית תמונות</h2>
+      <button type="button" class="media-close" data-close-dialog aria-label="סגירת הגלריה" autofocus>×</button>
+    </div>
+    <div class="media-gallery">
+      <img src="assets/project-galleries/copyclick/01.png" alt="מיקרו-קופי - צילום מסך 1 מתוך 6" loading="lazy">
+    </div>
+    <div class="gallery-navigation">
+      <button type="button" class="media-icon-button" data-gallery-previous dir="ltr" aria-label="התמונה הקודמת">›</button>
+      <span data-gallery-status aria-live="polite">תמונה 1 מתוך 6</span>
+      <button type="button" class="media-icon-button" data-gallery-next dir="ltr" aria-label="התמונה הבאה">‹</button>
+    </div>
+  </dialog>
+
+  <dialog class="media-dialog" id="learningGameGalleryDialog" aria-labelledby="learningGameGalleryTitle" data-gallery="learningGame">
+    <div class="media-dialog-header">
+      <h2 id="learningGameGalleryTitle">למידה זה שם המשחק - גלריית תמונות</h2>
+      <button type="button" class="media-close" data-close-dialog aria-label="סגירת הגלריה" autofocus>×</button>
+    </div>
+    <div class="media-gallery">
+      <img src="assets/project-galleries/learning-game/01.png" alt="למידה זה שם המשחק - צילום מסך 1 מתוך 4" loading="lazy">
+    </div>
+    <div class="gallery-navigation">
+      <button type="button" class="media-icon-button" data-gallery-previous dir="ltr" aria-label="התמונה הקודמת">›</button>
+      <span data-gallery-status aria-live="polite">תמונה 1 מתוך 4</span>
+      <button type="button" class="media-icon-button" data-gallery-next dir="ltr" aria-label="התמונה הבאה">‹</button>
+    </div>
+  </dialog>
+
+  <dialog class="media-dialog" id="mitchabrimGalleryDialog" aria-labelledby="mitchabrimGalleryTitle" data-gallery="mitchabrim">
+    <div class="media-dialog-header">
+      <h2 id="mitchabrimGalleryTitle">מתחברים - גלריית תמונות</h2>
+      <button type="button" class="media-close" data-close-dialog aria-label="סגירת הגלריה" autofocus>×</button>
+    </div>
+    <div class="media-gallery">
+      <img src="assets/project-galleries/mitchabrim/01.png" alt="מתחברים - צילום מסך 1 מתוך 7" loading="lazy">
+    </div>
+    <div class="gallery-navigation">
+      <button type="button" class="media-icon-button" data-gallery-previous dir="ltr" aria-label="התמונה הקודמת">›</button>
+      <span data-gallery-status aria-live="polite">תמונה 1 מתוך 7</span>
+      <button type="button" class="media-icon-button" data-gallery-next dir="ltr" aria-label="התמונה הבאה">‹</button>
+    </div>
+  </dialog>
+
+  <script src="script.js?v=20261215-44"></script>
+  <script src="nav.js?v=20261215-1"></script>
 </body>
 </html>
