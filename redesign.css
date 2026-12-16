@@ -398,12 +398,9 @@ body.rd .media-gallery .gallery-previous-frame {
 }
 @keyframes rd-gallery-fade { from { opacity: 1; } to { opacity: 0; } }
 
-/* ---------- Balanced project grid: wide card on top, then 2×2 ---------- */
-@media (min-width: 960px) {
-  .rd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rd-card--wide { grid-column: 1 / -1; flex-direction: row; }
-  .rd-card--wide .rd-card-media { flex: 1.25 1 0; display: flex; align-items: center; }
-  .rd-card--wide .rd-card-media .rd-frame { width: 100%; }
-  .rd-card--wide .rd-card-body { flex: 1 1 0; padding: 36px 40px; justify-content: center; }
-  .rd-card--wide .rd-card-foot { margin-top: 8px; }
-}
+/* ---------- Project grid: 6 equal cards (3×2 / 2×3 / 1 col) ---------- */
+@media (min-width: 760px) { .rd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .rd-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .rd-card h3 { font-size: 1.4375rem; } .rd-card-body { padding: 22px 24px 26px; } }
+.rd-chip--flag { background: var(--rd-butter, #F6D98B); color: var(--rd-ink); font-weight: 700; }
+.rd-card .rd-btn-play { display: inline-flex; align-items: center; gap: 10px; }
