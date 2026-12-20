@@ -404,3 +404,43 @@ body.rd .media-gallery .gallery-previous-frame {
   .rd-card h3 { font-size: 1.4375rem; } .rd-card-body { padding: 22px 24px 26px; } }
 .rd-chip--flag { background: var(--rd-butter, #F6D98B); color: var(--rd-ink); font-weight: 700; }
 .rd-card .rd-btn-play { display: inline-flex; align-items: center; gap: 10px; }
+
+/* ---------- Less "AI" look: plain filled icons, no tiles ---------- */
+.rd-tool-icon { width: auto; height: auto; border-radius: 0; background: none !important; justify-content: flex-start; color: var(--rd-olive); }
+.rd-tool-icon svg { width: 48px; height: 48px; }
+.rd-exp-icon { background: none !important; width: auto; height: auto; }
+.rd-card .rd-meta { margin: 0; font-size: .9375rem; font-weight: 500; color: #6B7F86; }
+.rd-exp-body .rd-exp-sub { margin: 2px 0 6px; font-size: 1rem; font-weight: 600; color: #6B7F86; }
+.rd-card .rd-card-sub { margin: -4px 0 0; font-size: .9375rem; color: #6B7F86; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.rd-card .rd-sub-tool { font-weight: 700; color: var(--rd-olive); }
+
+/* ---------- Flat cards: thin border, no soft shadow, no lift ---------- */
+.rd-card, .rd-tool, .rd-exp-card { box-shadow: none !important; border: 1.5px solid #E3DFD2; }
+.rd-card { transition: border-color .25s; }
+.rd-card:hover { transform: none; box-shadow: none; border-color: var(--rd-ink); }
+.rd-frame { box-shadow: none; }
+
+/* ---------- Subtitles in ink instead of muted gray ---------- */
+.rd-card .rd-card-sub, .rd-card .rd-card-sub span:not(.rd-sub-tool) { color: var(--rd-ink); }
+.rd-card .rd-card-sub { font-size: 1rem; }
+.rd-exp-body .rd-exp-sub { color: var(--rd-olive); font-size: 1.0625rem; }
+.rd-subtitle { color: var(--rd-ink); }
+.rd-exp-body .rd-exp-sub { margin: 2px 0 0; }
+.rd-exp-body .rd-exp-date { margin: 0 0 8px; font-size: .9375rem; font-weight: 500; color: var(--rd-ink); }
+
+/* ---------- Lighter card buttons: outline instead of six filled olive buttons ---------- */
+body.rd .rd-card .rd-btn-olive { background: transparent; color: var(--rd-ink); border: 1.5px solid var(--rd-ink); padding: 10px 20px; }
+body.rd .rd-card .rd-btn-olive:hover { background: var(--rd-ink); color: var(--rd-white); box-shadow: none; }
+
+
+/* ---------- Try: same palette, one notch richer ---------- */
+:root {
+  --rd-olive: #5C7733;
+  --rd-butter: #F4CE6E;
+  --rd-sky-mid: #BEE4EF;
+  --rd-sage-light: #DDE7C6;
+  --rd-sky: #D2EBF3;
+  --rd-cream: #F8F4EA;
+  --rd-linen: #FCFAF3;
+}
+.rd-header { background: rgba(248, 244, 234, .92) !important; }
